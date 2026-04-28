@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:my_ticket/modules/home/view/end_drawer_screen.dart';
-import 'package:my_ticket/modules/home/view/event_filter_screen.dart';
+import 'package:my_ticket/modules/event/view/event_filter_screen.dart';
 import 'package:my_ticket/modules/onboarding_screen/view/onboarding_screen.dart';
 import 'package:my_ticket/modules/onboarding_screen/view/splash_screen.dart';
 

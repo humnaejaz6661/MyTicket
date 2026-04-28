@@ -4,7 +4,7 @@ import 'package:my_ticket/core/Utils/appbutton.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/home/controller/end_drawer_controller.dart';
 import 'package:my_ticket/modules/home/view/components/home_screen_components.dart';
-import 'package:my_ticket/modules/home/view/event_filter_screen.dart';
+import 'package:my_ticket/modules/event/view/event_filter_screen.dart';
 
 class EndDrawerScreen extends StatelessWidget {
   const EndDrawerScreen({super.key});

@@ -230,7 +230,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     } else if (showProfile) {
       return Size.fromHeight(60);
     } else {
-      return Size.fromHeight(60);
+      return Size.fromHeight(55);
     }
   }
 }

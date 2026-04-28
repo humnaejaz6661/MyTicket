@@ -4,7 +4,7 @@ import 'package:my_ticket/core/Utils/appbackground.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/home/controller/home_screen_controller.dart';
 import 'package:my_ticket/modules/home/view/components/home_screen_components.dart';
-import 'package:my_ticket/modules/home/view/event_filter_screen.dart';
+import 'package:my_ticket/modules/event/view/event_filter_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -78,8 +78,10 @@ class HomeScreen extends StatelessWidget {
                             physics: NeverScrollableScrollPhysics(),
                             children: controller.categories.map((item) {
                               return HomeScreenComponents.myCategoryItem(
-                                title: item['title']!,
-                                iconPath: item['icon']!,
+                                title: item['title'] as String,
+                                iconPath: item['icon'] as String,
+                                index: item['index'] as int,
+                                page: item['page'] as Widget,
                               );
                             }).toList(),
                           ),

@@ -17,7 +17,7 @@ class SignupUserInfoScreen extends StatelessWidget {
         builder: (controller) {
           return Appbackground(
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(16.0),
               child: GestureDetector(
                 onTap: () => FocusScope.of(context).unfocus(),
                 child: SingleChildScrollView(

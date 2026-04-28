@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
-import 'package:my_ticket/modules/home/model/event_model.dart';
+import 'package:my_ticket/modules/event/model/event_model.dart';
 
 class EventFilterScreenComponents {
   static Widget eventAd(final EventModel event) {
@@ -24,7 +24,7 @@ class EventFilterScreenComponents {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
-                  event.image,
+                  "assets/images/event_img3.png",
                   width: 95,
                   height: 90,
                   fit: BoxFit.cover,
@@ -38,7 +38,7 @@ class EventFilterScreenComponents {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  event.title,
+                  "Add your business here",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
@@ -58,7 +58,7 @@ class EventFilterScreenComponents {
                           decoration: TextDecoration.underline,
                           decorationThickness: 1.6,
                           decorationColor: Appcolor.primaryColor,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w400,
                           height: 2,
                         ),
                       ),

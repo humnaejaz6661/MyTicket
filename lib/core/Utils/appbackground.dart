@@ -16,6 +16,7 @@ class Appbackground extends StatelessWidget {
     this.showProfile = false,
     this.showBackButton = false,
     this.subtitle,
+    this.bottomBar,
     this.endDrawer,
     this.scaffoldKey,
     this.onFilterTap,
@@ -23,6 +24,7 @@ class Appbackground extends StatelessWidget {
   final Widget? child;
 
   final bool showBottomBar;
+  final Widget? bottomBar;
   final String? title;
   final bool showSearchBar;
   final bool showProfile;
@@ -85,7 +87,7 @@ class Appbackground extends StatelessWidget {
                 controller.changeIndex(index);
               },
             )
-          : null,
+          : bottomBar ?? null,
     );
   }
 }

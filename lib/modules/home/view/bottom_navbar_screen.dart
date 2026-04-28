@@ -24,7 +24,7 @@ class CustomBottomAppBar extends StatelessWidget {
         elevation: 10,
         padding: EdgeInsets.symmetric(horizontal: 10),
         height: 80,
-        color: Colors.white,
+        color: Appcolor.whiteColor,
         shape: CircularNotchedRectangle(),
         notchMargin: 10,
         child: Row(

@@ -8,13 +8,15 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
-  final String prefixIcon;
+  final String? prefixIcon;
   final RxBool? isObscure;
   final VoidCallback? onTap;
   final String? suffixIcon;
   final Color? suffixIconColor;
   final RxBool? isFocused;
   final String? label;
+  final int? minLines;
+  final int? maxLines;
 
   final bool readOnly;
   final Function(String)? onChanged;
@@ -26,6 +28,8 @@ class CustomTextField extends StatelessWidget {
       this.isObscure,
       this.keyboardType,
       this.onChanged,
+      this.minLines,
+      this.maxLines,
       this.controller,
       this.readOnly = false,
       this.onTap,
@@ -50,8 +54,11 @@ class CustomTextField extends StatelessWidget {
           cursorColor: Colors.black,
           keyboardType: keyboardType,
           onTap: onTap,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           controller: controller,
           validator: validator,
+          minLines: minLines ?? 1,
+          maxLines: maxLines ?? 1,
           readOnly: readOnly,
           obscureText: obscure,
           onChanged: onChanged,
@@ -61,10 +68,12 @@ class CustomTextField extends StatelessWidget {
             labelText: label,
             hintStyle: TextStyle(color: Colors.grey),
             filled: true,
-            prefixIcon: SvgPicture.asset(
-              prefixIcon,
-              fit: BoxFit.contain,
-            ).paddingOnly(left: 14, top: 16, bottom: 16, right: 6),
+            prefixIcon: prefixIcon != null
+                ? SvgPicture.asset(
+                    prefixIcon!,
+                    fit: BoxFit.contain,
+                  ).paddingOnly(left: 14, top: 16, bottom: 16, right: 6)
+                : null,
             suffixIcon: isObscure != null
                 ? GestureDetector(
                     onTap: onSufixTap,
@@ -72,7 +81,6 @@ class CustomTextField extends StatelessWidget {
                       obscure
                           ? "assets/icons/eye_off.svg"
                           : "assets/icons/eye.svg",
-                      //color: suffixIconColor ?? Appcolor.primaryColor,
                     ),
                   ).marginAll(20)
                 : suffixIcon != null
@@ -107,7 +115,10 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(width: 1, color: Colors.red),
             ),
-            contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+            // contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+            contentPadding: prefixIcon != null
+                ? EdgeInsets.only(left: 8, top: 15, bottom: 15, right: 15)
+                : EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           ),
         );
       }),

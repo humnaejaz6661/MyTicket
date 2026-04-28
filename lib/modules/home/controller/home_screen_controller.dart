@@ -1,6 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:my_ticket/modules/home/model/event_model.dart';
+import 'package:my_ticket/modules/event/model/event_model.dart';
+import 'package:my_ticket/modules/experience/view/experience_screen.dart';
 import 'package:my_ticket/modules/home/model/story_model.dart';
+import 'package:my_ticket/modules/event/view/event_screen.dart';
+
+import 'package:my_ticket/modules/home/view/home_screen.dart';
+import 'package:my_ticket/modules/home/view/murshid_screen.dart';
+import 'package:my_ticket/modules/home/view/sports_screen.dart';
 
 class HomeScreenController extends GetxController {
   RxInt selectedTimeIndex = (-1).obs;
@@ -12,12 +19,37 @@ class HomeScreenController extends GetxController {
     StoryModel(image: 'assets/images/story5.png', name: "Story Na..."),
     StoryModel(image: 'assets/images/story6.png', name: "Story Na..."),
   ];
-  final List<Map<String, String>> categories = [
-    {"title": "Things To Do", "icon": "assets/icons/things_to_do.svg"},
-    {"title": "Event", "icon": "assets/icons/calendar_add.svg"},
-    {"title": "Experience", "icon": "assets/icons/experience.svg"},
-    {"title": "Sports", "icon": "assets/icons/football.svg"},
-    {"title": "Murshid", "icon": "assets/icons/murshid.svg"},
+  final List<Map<String, dynamic>> categories = [
+    {
+      "title": "Things To Do",
+      "icon": "assets/icons/things_to_do.svg",
+      "index": 0,
+      "page": HomeScreen(),
+    },
+    {
+      "title": "Event",
+      "icon": "assets/icons/calendar_add.svg",
+      "index": 1,
+      "page": EventScreen(),
+    },
+    {
+      "title": "Experience",
+      "icon": "assets/icons/experience.svg",
+      "index": 2,
+      "page": ExperienceScreen(),
+    },
+    {
+      "title": "Sports",
+      "icon": "assets/icons/football.svg",
+      "index": 3,
+      "page": SportsScreen(),
+    },
+    {
+      "title": "Murshid",
+      "icon": "assets/icons/murshid.svg",
+      "index": 4,
+      "page": MurshidScreen()
+    },
   ];
   final List<String> timeEvent = [
     ('Today'),
@@ -98,4 +130,9 @@ class HomeScreenController extends GetxController {
         dateTime: "July 15-17, 2023",
         location: "Central Park"),
   ];
+  int currentIndex = 0;
+  void changeIndex(int index) {
+    currentIndex = index;
+    update();
+  }
 }

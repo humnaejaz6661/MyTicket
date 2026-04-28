@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:my_ticket/core/Utils/appbackground.dart';
-import 'package:my_ticket/modules/home/controller/event_filter_screen_controller.dart';
-import 'package:my_ticket/modules/home/view/components/event_filter_screen_components.dart';
+import 'package:my_ticket/modules/event/controller/event_filter_screen_controller.dart';
+import 'package:my_ticket/modules/event/view/components/event_filter_screen_components.dart';
 import 'package:my_ticket/modules/home/view/end_drawer_screen.dart';
 
 class EventFilterScreen extends StatelessWidget {

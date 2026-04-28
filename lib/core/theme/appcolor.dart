@@ -17,4 +17,12 @@ class Appcolor {
   static const blackcolor = Color.fromARGB(255, 40, 48, 63);
   static const red = Colors.red;
   static const yellow = Color(0xffFCC317);
+  static const black = Color(0xff000000);
+  static const yellow2 = Color(0xffFFCD1A);
+  static const whiteparrot = Color(0xffDEEDE1);
+  static const parrot = Color(0xff21AC51);
+  static const whiteyellow = Color(0xFFFFFBE5);
+  static const darkyellow = Color(0xFFD6B500);
+  static const whiteblue = Color(0xFFD6D2F9);
+  static const blue = Color(0xFF000C60);
 }

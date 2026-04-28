@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/home/controller/home_screen_controller.dart';
-import 'package:my_ticket/modules/home/model/event_model.dart';
+import 'package:my_ticket/modules/event/model/event_model.dart';
 import 'package:my_ticket/modules/home/model/story_model.dart';
 import 'package:my_ticket/modules/home/view/story_screen.dart';
 
@@ -46,27 +46,37 @@ class HomeScreenComponents {
   }
 
   static Widget myCategoryItem(
-      {required String title, required String iconPath}) {
+      {required String title,
+      required String iconPath,
+      int? index,
+      Widget? page}) {
+    HomeScreenController controller = Get.find<HomeScreenController>();
     return Padding(
       padding: EdgeInsets.only(right: 20, top: 5),
       child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SvgPicture.asset(
-              iconPath,
-              height: 24,
-              width: 24,
-            ),
-            SizedBox(height: 4),
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+        child: GestureDetector(
+          onTap: () {
+            if (index != null) controller.changeIndex(index);
+            if (page != null) Get.to(() => page);
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.asset(
+                iconPath,
+                height: 24,
+                width: 24,
               ),
-            ),
-          ],
+              SizedBox(height: 4),
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -112,13 +122,18 @@ class HomeScreenComponents {
     required BuildContext context,
     required EventModel event,
   }) {
-    final List<String> attendeeImages = [
-      'assets/images/image1.png',
-      'assets/images/image2.png',
-      'assets/images/image3.png',
-      'assets/images/image4.png',
+    final List<String> avatars = [
+      "assets/images/image1.png",
+      "assets/images/image2.png",
+      "assets/images/image3.png",
+      "assets/images/image4.png",
     ];
-    int extraAttendees = 15;
+
+    double avatarSize = 24;
+    double overlap = 20.0;
+
+    int totalItems = avatars.length + 1;
+    double totalWidth = overlap * (totalItems - 1) + avatarSize + 20;
 
     return Container(
       width: MediaQuery.of(context).size.width * 0.75,
@@ -171,7 +186,7 @@ class HomeScreenComponents {
                     right: 8,
                     child: CircleAvatar(
                       radius: 16,
-                      backgroundColor: const Color.fromARGB(255, 132, 130, 130),
+                      backgroundColor: Color.fromARGB(255, 132, 130, 130),
                       child: Icon(
                         Icons.favorite_border,
                         color: Appcolor.whiteColor,
@@ -211,38 +226,57 @@ class HomeScreenComponents {
                     Row(
                       children: [
                         SizedBox(
-                          width: attendeeImages.length * 20.0 + 30,
-                          height: 28,
+                          height: avatarSize + 4,
+                          width: totalWidth,
                           child: Stack(
+                            clipBehavior: Clip.none,
                             children: [
-                              ...List.generate(attendeeImages.length, (i) {
+                              ...List.generate(avatars.length, (index) {
                                 return Positioned(
-                                  left: i * 20.0,
-                                  child: CircleAvatar(
-                                    radius: 14,
-                                    backgroundImage:
-                                        AssetImage(attendeeImages[i]),
+                                  left: index * overlap,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                          color: Colors.white, width: 0.5),
+                                    ),
+                                    child: CircleAvatar(
+                                      radius: avatarSize / 2,
+                                      backgroundImage:
+                                          AssetImage(avatars[index]),
+                                    ),
                                   ),
                                 );
                               }),
                               Positioned(
-                                left: attendeeImages.length * 20.0,
-                                child: CircleAvatar(
-                                  radius: 14,
-                                  backgroundColor: Appcolor.primaryColor,
+                                left: avatars.length * overlap,
+                                top: 2,
+                                child: Container(
+                                  height: 27,
+                                  width: 27,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Appcolor.primaryColor,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        color: Colors.white, width: 1),
+                                  ),
+                                  alignment: Alignment.center,
                                   child: Text(
-                                    '+$extraAttendees',
+                                    "+100",
                                     style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.bold,
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
+                        ).marginOnly(bottom: 10, top: 10),
                         Spacer(),
                         Container(
                           height: 25,

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:my_ticket/modules/home/model/event_model.dart';
+import 'package:my_ticket/modules/event/model/event_model.dart';
 
 class EventFilterScreenController extends GetxController {
   RxInt selectedIndex = (-1).obs;

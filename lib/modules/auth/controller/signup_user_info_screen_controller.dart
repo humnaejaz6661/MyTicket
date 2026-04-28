@@ -52,7 +52,7 @@ class SignupUserInfoScreenController extends GetxController {
 
   void selectGender(String gender) {
     selectedGender.value = gender;
-    update();
+    // update();
   }
 
   bool get isFormValid =>

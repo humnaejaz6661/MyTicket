@@ -7,7 +7,7 @@ import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/event/controller/event_screen_controller.dart';
 import 'package:my_ticket/modules/event/model/event_detail_model.dart';
 import 'package:my_ticket/modules/event/model/event_model.dart';
-import 'package:my_ticket/modules/event/view/book_ticket_screen_one.dart';
+import 'package:my_ticket/modules/event/view/ticket_info.dart';
 import 'package:my_ticket/modules/event/view/components/event_detail_screen_components.dart';
 import 'package:my_ticket/modules/home/view/components/home_screen_components.dart';
 
@@ -62,7 +62,7 @@ class EventDetailScreen extends StatelessWidget {
                   foregroundColor: Appcolor.whiteColor,
                   backgroundColor: Appcolor.primaryColor,
                   onTap: () {
-                    Get.to(() => BookTicketScreen(event: event));
+                    Get.to(() => TicketInfoScreen(event: event));
                   },
                   title: "Book Ticket",
                 ),
@@ -103,7 +103,7 @@ class EventDetailScreen extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
                         child: Image.asset(
-                          event.image,
+                          event.image ?? "",
                           fit: BoxFit.fill,
                           width: double.infinity,
                         ),
@@ -167,28 +167,25 @@ class EventDetailScreen extends StatelessWidget {
                                 ),
                               ),
                               Spacer(),
-                              GestureDetector(
-                                onTap: () => controller.toggleFavourite(
-                                    controller.selectedEventIndex.value),
-                                child: Icon(
-                                  controller.isFavourite[
-                                          controller.selectedEventIndex.value]
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  size: 23,
-                                  color: controller.isFavourite[
-                                          controller.selectedEventIndex.value]
-                                      ? Appcolor.red
-                                      : Appcolor.red,
-                                ),
-                              ),
+                              Obx(() => GestureDetector(
+                                    onTap: () => controller.toggleFavourite(
+                                        controller.selectedEventIndex.value),
+                                    child: Icon(
+                                      controller.isFavourite[controller
+                                              .selectedEventIndex.value]
+                                          ? Icons.favorite
+                                          : Icons.favorite_border,
+                                      size: 23,
+                                      color: Appcolor.red,
+                                    ),
+                                  )),
                             ],
                           ),
                           SizedBox(
                             height: 10,
                           ),
                           Text(
-                            event.title,
+                            event.title ?? "",
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

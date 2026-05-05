@@ -39,7 +39,7 @@ class ReviewScreen extends StatelessWidget {
                         return ClipRRect(
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                           child: Image.asset(
-                            event.image,
+                            event.image ?? "",
                             fit: BoxFit.fill,
                             width: double.infinity,
                           ),
@@ -70,7 +70,7 @@ class ReviewScreen extends StatelessWidget {
                         }),
                       )).marginOnly(bottom: 10),
                   Text(
-                    event.title,
+                    event.title ?? "",
                     //maxLines: 2,
                     //overflow: TextOverflow.ellipsis,
                     style: TextStyle(

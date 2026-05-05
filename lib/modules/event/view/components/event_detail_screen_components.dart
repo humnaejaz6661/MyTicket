@@ -35,7 +35,6 @@ class EventDetailScreenComponents {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Title (agar ho)
             if (section.title != null) ...[
               Text(
                 section.title!,
@@ -47,7 +46,6 @@ class EventDetailScreenComponents {
               ),
               SizedBox(height: 8),
             ],
-
             if (section.showSeeMore != true)
               Text(
                 section.description ?? "",
@@ -57,7 +55,6 @@ class EventDetailScreenComponents {
                   height: 1.5,
                 ),
               ),
-
             if (section.showSeeMore == true)
               GestureDetector(
                 onTap: () => controller.expandedMap[index] = !isExpanded,

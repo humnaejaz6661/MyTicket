@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
 
 class AppButton {
@@ -33,14 +34,24 @@ class AppButton {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (iconPath != null)
+          if (iconPath != null && iconPath.endsWith('.svg'))
+            SvgPicture.asset(
+              iconPath,
+              height: 20,
+              width: 20,
+              colorFilter: ColorFilter.mode(
+                foregroundColor ?? Appcolor.whiteColor,
+                BlendMode.srcIn,
+              ),
+            ),
+          if (iconPath != null && !iconPath.endsWith('.svg'))
             Image.asset(
               iconPath,
               height: 20,
               width: 20,
               color: foregroundColor,
             ),
-          SizedBox(width: 3),
+          if (iconPath != null) SizedBox(width: 8),
           Text(
             title,
             style: TextStyle(

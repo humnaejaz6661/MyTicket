@@ -1,8 +1,8 @@
 import 'package:my_ticket/modules/event/model/event_detail_model.dart';
 
 class EventModel {
-  final String image;
-  final String title;
+  final String? image;
+  final String? title;
   final double? amount;
   final String? date;
   final String? dateTime;
@@ -34,3 +34,8 @@ class EventModel {
       this.reviewCount,
       this.location});
 }
+
+
+
+
+//null saftey && How we handle Null safety in our Models

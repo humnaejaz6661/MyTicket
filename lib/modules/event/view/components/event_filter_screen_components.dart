@@ -93,7 +93,7 @@ class EventFilterScreenComponents {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.asset(
-              event.image,
+              event.image ?? "",
               width: 95,
               height: 110,
               fit: BoxFit.cover,
@@ -115,7 +115,7 @@ class EventFilterScreenComponents {
                   ),
                 SizedBox(height: 2),
                 Text(
-                  event.title,
+                  event.title ?? "",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w900,

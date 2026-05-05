@@ -87,6 +87,60 @@ class ExperienceScreenController extends GetxController {
     super.onInit();
 
     isFavourite = List.generate(experience.length, (index) => false).obs;
+    tickets.assignAll([
+      TicketModel(
+        title: "Free Ticket",
+        description: "Limited admission to select stages and areas",
+        includes: [
+          "Access to select stages",
+          "Entry to general public",
+          "No access to premium",
+        ],
+        price: "\$0",
+        backgroundColor: Appcolor.whiteparrot,
+        titleColor: Appcolor.parrot,
+        priceColor: Appcolor.parrot,
+      ),
+      TicketModel(
+        title: "Standard Ticket",
+        description: "General admission to all main stages and areas",
+        includes: [
+          "Access to all main stages",
+          "Food and drink vendors",
+          "General admission areas",
+        ],
+        price: "\$49",
+        backgroundColor: Appcolor.selectedBackground,
+        titleColor: Appcolor.primaryColor,
+        priceColor: Appcolor.primaryColor,
+      ),
+      TicketModel(
+        title: "VIP Ticket",
+        description: "Premium experience with exclusive benefits",
+        includes: [
+          "VIP lounge access",
+          "Premium viewing areas",
+          "Complimentary drinks",
+        ],
+        price: "\$149",
+        backgroundColor: Appcolor.whiteyellow,
+        titleColor: Appcolor.darkyellow,
+        priceColor: Appcolor.darkyellow,
+      ),
+      TicketModel(
+        title: "Early Bird Ticket",
+        description: "Limited availability at a special price",
+        includes: [
+          "Access to all main stages",
+          "Food and drink vendors",
+          "General admission areas",
+        ],
+        price: "\$39",
+        backgroundColor: Appcolor.whiteblue,
+        titleColor: Appcolor.blue,
+        priceColor: Appcolor.blue,
+      ),
+    ]);
   }
 
   void toggleFavourite(int index) {
@@ -186,59 +240,60 @@ class ExperienceScreenController extends GetxController {
 
   var selectedIndex = 0.obs;
 
-  var tickets = <TicketModel>[
-    TicketModel(
-      title: "Free Ticket",
-      description: "Limited admission to select stages and areas",
-      includes: [
-        "Access to select stages",
-        "Entry to general public",
-        "No access to premium",
-      ],
-      price: "\$0",
-      backgroundColor: Appcolor.whiteparrot,
-      titleColor: Appcolor.parrot,
-      priceColor: Appcolor.parrot,
-    ),
-    TicketModel(
-        title: "Standard Ticket",
-        description: "General admission to all main stages and areas",
-        includes: [
-          "Access to all main stages",
-          "Food and drink vendors",
-          "General admission areas",
-        ],
-        price: "\$49",
-        backgroundColor: Appcolor.selectedBackground,
-        titleColor: Appcolor.primaryColor,
-        priceColor: Appcolor.primaryColor),
-    TicketModel(
-      title: "VIP Ticket",
-      description: "Premium experience with exclusive benefits",
-      includes: [
-        "VIP lounge access",
-        "Premium viewing areas",
-        "Complimentary drinks",
-      ],
-      price: "\$149",
-      backgroundColor: Appcolor.whiteyellow,
-      titleColor: Appcolor.darkyellow,
-      priceColor: Appcolor.darkyellow,
-    ),
-    TicketModel(
-      title: "Early Bird Ticket",
-      description: "Limited availability at a special price",
-      includes: [
-        "Access to all main stages",
-        "Food and drink vendors",
-        "General admission areas",
-      ],
-      price: "\$39",
-      backgroundColor: Appcolor.whiteblue,
-      titleColor: Appcolor.blue,
-      priceColor: Appcolor.blue,
-    ),
-  ];
+  // var tickets = <TicketModel>[
+  //   TicketModel(
+  //     title: "Free Ticket",
+  //     description: "Limited admission to select stages and areas",
+  //     includes: [
+  //       "Access to select stages",
+  //       "Entry to general public",
+  //       "No access to premium",
+  //     ],
+  //     price: "\$0",
+  //     backgroundColor: Appcolor.whiteparrot,
+  //     titleColor: Appcolor.parrot,
+  //     priceColor: Appcolor.parrot,
+  //   ),
+  //   TicketModel(
+  //       title: "Standard Ticket",
+  //       description: "General admission to all main stages and areas",
+  //       includes: [
+  //         "Access to all main stages",
+  //         "Food and drink vendors",
+  //         "General admission areas",
+  //       ],
+  //       price: "\$49",
+  //       backgroundColor: Appcolor.selectedBackground,
+  //       titleColor: Appcolor.primaryColor,
+  //       priceColor: Appcolor.primaryColor),
+  //   TicketModel(
+  //     title: "VIP Ticket",
+  //     description: "Premium experience with exclusive benefits",
+  //     includes: [
+  //       "VIP lounge access",
+  //       "Premium viewing areas",
+  //       "Complimentary drinks",
+  //     ],
+  //     price: "\$149",
+  //     backgroundColor: Appcolor.whiteyellow,
+  //     titleColor: Appcolor.darkyellow,
+  //     priceColor: Appcolor.darkyellow,
+  //   ),
+  //   TicketModel(
+  //     title: "Early Bird Ticket",
+  //     description: "Limited availability at a special price",
+  //     includes: [
+  //       "Access to all main stages",
+  //       "Food and drink vendors",
+  //       "General admission areas",
+  //     ],
+  //     price: "\$39",
+  //     backgroundColor: Appcolor.whiteblue,
+  //     titleColor: Appcolor.blue,
+  //     priceColor: Appcolor.blue,
+  //   ),
+  // ].obs;
+  RxList<TicketModel> tickets = <TicketModel>[].obs;
 // reviewmodel-------
   RxList<ReviewModel> reviews = <ReviewModel>[
     ReviewModel(
@@ -265,7 +320,6 @@ class ExperienceScreenController extends GetxController {
   RxBool isNameFocused = false.obs;
   RxBool isExperienceFocused = false.obs;
 
-  //revieww section ------
   final TextEditingController reviewTitleController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
   final TextEditingController experienceController = TextEditingController();
@@ -313,7 +367,6 @@ class ExperienceScreenController extends GetxController {
     // }
   }
 
-  // Book Ticket Screen
   TextEditingController datecontroller = TextEditingController();
   RxBool isdateFocused = false.obs;
   TextEditingController timecontroller = TextEditingController();
@@ -357,4 +410,31 @@ class ExperienceScreenController extends GetxController {
       update();
     }
   }
+
+  RxBool isChecked = false.obs;
+  void toggleCheckbox(bool value) {
+    isChecked.value = value;
+  }
+
+  void incrementTicket(int index) {
+    tickets[index].quantity++;
+    tickets.refresh();
+  }
+
+  void decrementTicket(int index) {
+    if (tickets[index].quantity > 0) {
+      tickets[index].quantity--;
+      tickets.refresh();
+    }
+  }
+
+  List<TicketModel> get selectedTickets =>
+      tickets.where((t) => t.quantity > 0).toList();
+  double get subTotal =>
+      tickets.fold(0, (sum, t) => sum + (t.priceValue * t.quantity));
+
+  double get servicefee => selectedTickets.isEmpty ? 0 : 15;
+  double get tax => selectedTickets.isEmpty ? 0 : 12;
+  double get grandtotal => subTotal + servicefee + tax;
+  int get totalQty => tickets.fold(0, (sum, t) => sum + t.quantity);
 }

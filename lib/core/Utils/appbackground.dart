@@ -5,6 +5,7 @@ import 'package:my_ticket/modules/home/view/bottom_navbar_screen.dart';
 import 'package:my_ticket/modules/home/controller/bottom_navbar_controller.dart';
 import 'package:my_ticket/core/Utils/appbar.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
+import 'package:my_ticket/modules/my_ticket_screen/view/my_ticket_screen.dart';
 
 class Appbackground extends StatelessWidget {
   Appbackground({
@@ -64,18 +65,20 @@ class Appbackground extends StatelessWidget {
             ),
       body: Container(
         width: double.infinity,
-        height: MediaQuery.of(context).size.height,
+        //  height: MediaQuery.of(context).size.height,
         decoration: BoxDecoration(
             image: DecorationImage(
                 image: AssetImage('assets/images/background_image.png'),
-                fit: BoxFit.fill)),
+                fit: BoxFit.cover)),
         child: child,
       ),
       floatingActionButtonLocation:
           showBottomBar ? FloatingActionButtonLocation.centerDocked : null,
       floatingActionButton: showBottomBar
           ? FloatingActionButton(
-              onPressed: () {},
+              onPressed: () {
+                Get.to(() => MyTicketScreen());
+              },
               backgroundColor: Appcolor.primaryColor,
               shape: CircleBorder(),
               child: Image.asset('assets/images/fab_icon.png'),

@@ -159,7 +159,7 @@ class HomeScreenComponents {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: Image.asset(event.image, fit: BoxFit.cover),
+                    child: Image.asset(event.image ?? "", fit: BoxFit.cover),
                   ),
                   Positioned(
                     top: 10,
@@ -206,7 +206,7 @@ class HomeScreenComponents {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Text(
-                      event.title,
+                      event.title ?? "",
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -349,7 +349,7 @@ class HomeScreenComponents {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Appcolor.secondaryColor.withOpacity(0.06),
             blurRadius: 8,
             offset: Offset(0, 2),
           )
@@ -360,7 +360,7 @@ class HomeScreenComponents {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.asset(
-              item.image!,
+              item.image ?? "",
               width: 80,
               height: 110,
               fit: BoxFit.cover,
@@ -372,7 +372,7 @@ class HomeScreenComponents {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item.title!,
+                  item.title ?? "",
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
@@ -469,7 +469,7 @@ class HomeScreenComponents {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.asset(
-              event.image,
+              event.image ?? "",
               width: 80,
               height: 80,
               fit: BoxFit.cover,
@@ -481,7 +481,7 @@ class HomeScreenComponents {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  event.title,
+                  event.title ?? "",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

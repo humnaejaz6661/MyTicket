@@ -6,7 +6,7 @@ import 'package:my_ticket/modules/home/model/story_model.dart';
 import 'package:my_ticket/modules/event/view/event_screen.dart';
 
 import 'package:my_ticket/modules/home/view/home_screen.dart';
-import 'package:my_ticket/modules/home/view/murshid_screen.dart';
+import 'package:my_ticket/modules/murshid/view/murshid_screen.dart';
 import 'package:my_ticket/modules/home/view/sports_screen.dart';
 
 class HomeScreenController extends GetxController {

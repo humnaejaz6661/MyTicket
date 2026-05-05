@@ -8,8 +8,6 @@ import 'package:my_ticket/modules/onboarding_screen/controller/onboarding_screen
 
 class OnboardingScreen extends StatelessWidget {
   OnboardingScreen({super.key});
-  // final PageController pageController = PageController(
-  //   viewportFraction: 0.9,   );
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +29,10 @@ class OnboardingScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: 0),
                             child: OnboardingComponents.textImageWidget(
                                 context,
-                                controller.pageData[index]['image']!,
-                                controller.pageData[index]['title']!,
-                                controller.pageData[index]['description']!),
+                                controller.pageData[index]['image'] ?? "",
+                                controller.pageData[index]['title'] ?? "",
+                                controller.pageData[index]['description'] ??
+                                    ""),
                           );
                         })),
                 Obx(

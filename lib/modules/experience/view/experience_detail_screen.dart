@@ -7,7 +7,7 @@ import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/experience/controller/experience_screen_controller.dart';
 import 'package:my_ticket/modules/experience/model/experience_detail_model.dart';
 import 'package:my_ticket/modules/experience/model/experience_screen_model.dart';
-import 'package:my_ticket/modules/experience/view/book_ticket_screen_one.dart';
+import 'package:my_ticket/modules/experience/view/select_ticket_screen.dart';
 import 'package:my_ticket/modules/experience/view/components/experience_detail_screen_components.dart';
 
 class ExperienceDetailScreen extends StatelessWidget {
@@ -116,7 +116,7 @@ class ExperienceDetailScreen extends StatelessWidget {
               Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(16.0),
+                    padding: EdgeInsets.all(16.0),
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,19 +167,21 @@ class ExperienceDetailScreen extends StatelessWidget {
                                 ),
                               ),
                               Spacer(),
-                              GestureDetector(
-                                onTap: () => controller.toggleFavourite(
-                                    controller.selectedEventIndex.value),
-                                child: Icon(
-                                  controller.isFavourite[
-                                          controller.selectedEventIndex.value]
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  size: 23,
-                                  color: controller.isFavourite[
-                                          controller.selectedEventIndex.value]
-                                      ? Appcolor.red
-                                      : Appcolor.red,
+                              Obx(
+                                () => GestureDetector(
+                                  onTap: () => controller.toggleFavourite(
+                                      controller.selectedEventIndex.value),
+                                  child: Icon(
+                                    controller.isFavourite[
+                                            controller.selectedEventIndex.value]
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    size: 23,
+                                    color: controller.isFavourite[
+                                            controller.selectedEventIndex.value]
+                                        ? Appcolor.red
+                                        : Appcolor.red,
+                                  ),
                                 ),
                               ),
                             ],
@@ -261,7 +263,7 @@ class ExperienceDetailScreen extends StatelessWidget {
                             endIndent: 3,
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 16),
+                            padding: EdgeInsets.only(left: 16),
                             child: Text(
                               "Instant Booking",
                               style: TextStyle(

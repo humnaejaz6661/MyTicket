@@ -29,7 +29,7 @@ class BookTicketScreenComponents {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.asset(
-              event.image,
+              event.image ?? "",
               width: 130,
               height: 135,
               fit: BoxFit.cover,
@@ -41,7 +41,7 @@ class BookTicketScreenComponents {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  event.title,
+                  event.title ?? "",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -150,7 +150,7 @@ class BookTicketScreenComponents {
                   topRight: Radius.circular(10),
                 ),
                 child: Image.asset(
-                  event.image,
+                  event.image ?? "",
                   height: MediaQuery.of(context).size.height * 0.21,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -247,7 +247,7 @@ class BookTicketScreenComponents {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  event.title,
+                  event.title ?? "",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

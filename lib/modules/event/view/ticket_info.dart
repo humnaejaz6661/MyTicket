@@ -6,12 +6,12 @@ import 'package:my_ticket/core/Utils/customtextfield.dart';
 import 'package:my_ticket/core/theme/appcolor.dart';
 import 'package:my_ticket/modules/event/controller/event_screen_controller.dart';
 import 'package:my_ticket/modules/event/model/event_model.dart';
-import 'package:my_ticket/modules/event/view/book_ticket_screen_two.dart';
+import 'package:my_ticket/modules/event/view/select_ticket_screen.dart';
 import 'package:my_ticket/modules/event/view/components/book_ticket_screen_components.dart';
 import 'package:my_ticket/modules/event/view/components/event_screen_components.dart';
 
-class BookTicketScreen extends StatelessWidget {
-  const BookTicketScreen({super.key, required this.event});
+class TicketInfoScreen extends StatelessWidget {
+  const TicketInfoScreen({super.key, required this.event});
   final EventModel event;
 
   @override
@@ -28,7 +28,7 @@ class BookTicketScreen extends StatelessWidget {
               foregroundColor: Appcolor.whiteColor,
               backgroundColor: Appcolor.primaryColor,
               onTap: () {
-                Get.to(() => BookTicketScreenTwo(event: event));
+                Get.to(() => SelectTicketScreen(event: event));
               },
               title: "Continue",
             ),
@@ -73,7 +73,7 @@ class BookTicketScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
               GestureDetector(
-                onTap: () => controller.pickDate(context),
+                onTap: () => controller.pickTime(context),
                 child: CustomTextField(
                   hintText: "Choose Time",
                   isFocused: controller.istimeFocused,
@@ -81,8 +81,8 @@ class BookTicketScreen extends StatelessWidget {
                   readOnly: true,
                   prefixIcon: null,
                   suffixIcon: 'assets/icons/calendar.svg',
-                  onTap: () => controller.pickDate(context),
-                  onSufixTap: () => controller.pickDate(context),
+                  onTap: () => controller.pickTime(context),
+                  onSufixTap: () => controller.pickTime(context),
                 ).marginOnly(bottom: 10),
               ),
               Text(

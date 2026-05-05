@@ -227,7 +227,8 @@ class EventScreenController extends GetxController {
       titleColor: Appcolor.blue,
       priceColor: Appcolor.blue,
     ),
-  ];
+  ].obs;
+  //RxList<TicketModel> tickets = <TicketModel>[].obs;
 // reviewmodel-------
   RxList<ReviewModel> reviews = <ReviewModel>[
     ReviewModel(
@@ -302,7 +303,6 @@ class EventScreenController extends GetxController {
     // }
   }
 
-  // Book Ticket Screen
   TextEditingController datecontroller = TextEditingController();
   RxBool isdateFocused = false.obs;
   TextEditingController timecontroller = TextEditingController();
@@ -345,5 +345,65 @@ class EventScreenController extends GetxController {
           '${picked.year}';
       update();
     }
+  }
+
+  void pickTime(BuildContext context) async {
+    TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: Appcolor.primaryColor,
+              onPrimary: Appcolor.whiteColor,
+              onSurface: Appcolor.black,
+              surface: Appcolor.whiteColor,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: Appcolor.primaryColor,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      final hour = picked.hourOfPeriod.toString().padLeft(2, '0');
+      final minute = picked.minute.toString().padLeft(2, '0');
+      final period = picked.period == DayPeriod.am ? 'AM' : 'PM';
+
+      timecontroller.text = '$hour:$minute $period';
+      update();
+    }
+  }
+
+  void incrementTicket(int index) {
+    tickets[index].quantity++;
+    tickets.refresh();
+  }
+
+  void decrementTicket(int index) {
+    if (tickets[index].quantity > 0) {
+      tickets[index].quantity--;
+      tickets.refresh();
+    }
+  }
+
+  List<TicketModel> get selectedTickets =>
+      tickets.where((t) => t.quantity > 0).toList();
+  double get subTotal =>
+      tickets.fold(0, (sum, t) => sum + (t.priceValue * t.quantity));
+
+  double get servicefee => selectedTickets.isEmpty ? 0 : 15;
+  double get tax => selectedTickets.isEmpty ? 0 : 12;
+  double get grandtotal => subTotal + servicefee + tax;
+  int get totalQty => tickets.fold(0, (sum, t) => sum + t.quantity);
+  RxBool isChecked = false.obs;
+  void toggleCheckbox(bool value) {
+    isChecked.value = value;
   }
 }

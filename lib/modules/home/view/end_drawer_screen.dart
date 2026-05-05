@@ -154,7 +154,9 @@ class EndDrawerScreen extends StatelessWidget {
                                 backgroundColor: Appcolor.whiteColor,
                                 foregroundColor: Appcolor.secondaryColor,
                                 borderColor: Appcolor.secondaryColor,
-                                onTap: () {},
+                                onTap: () {
+                                  Get.back();
+                                },
                                 title: "Reset Filter",
                               ),
                             ),

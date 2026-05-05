@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:my_ticket/core/theme/appcolor.dart';
+
+class BookTicketScreenController extends GetxController {
+  void onBackPressed() {
+    Get.dialog(
+      barrierDismissible: false,
+      AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        titlePadding: EdgeInsets.fromLTRB(24, 24, 24, 8),
+        contentPadding: EdgeInsets.fromLTRB(24, 8, 24, 0),
+        actionsPadding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+        title: Text(
+          "Want to Close App? ",
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 18,
+          ),
+        ),
+        content: Text(
+          "Your data will be lost. If you want to continue, please click on Login to proceed.",
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey,
+            height: 1.5,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(
+              "Cancel",
+              style: TextStyle(
+                color: Colors.grey,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Get.back();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Appcolor.primaryColor,
+              foregroundColor: Appcolor.whiteColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 10,
+              ),
+            ),
+            child: Text(
+              "Login",
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

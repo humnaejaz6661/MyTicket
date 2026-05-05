@@ -28,7 +28,7 @@ class EventFilterScreen extends StatelessWidget {
           //FocusScope.of(context).unfocus();
           _scaffoldKey.currentState?.openEndDrawer();
         },
-        //showBackButton: true,
+
         child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: ListView.builder(

@@ -122,7 +122,7 @@ class HomeScreen extends StatelessWidget {
                     ).paddingAll(16),
 
                     SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.35,
+                      height: MediaQuery.of(context).size.height * 0.38,
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
                         padding: EdgeInsets.only(left: 16),

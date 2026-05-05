@@ -8,6 +8,7 @@ class TicketModel {
   final Color backgroundColor;
   final Color titleColor;
   final Color priceColor;
+  int quantity;
 
   TicketModel({
     required this.title,
@@ -17,5 +18,7 @@ class TicketModel {
     required this.backgroundColor,
     required this.titleColor,
     required this.priceColor,
+    this.quantity = 0,
   });
+  double get priceValue => double.tryParse(price.replaceAll('\$', '')) ?? 0.0;
 }
